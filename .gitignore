@@ -1,5 +1,5 @@
 GSW_Test.pdf
 .mypy_cache/**
-__pycache__/**
+**/__pycache__/**
 .pytest_cache/
 

@@ -6,7 +6,7 @@ Module for all controllers/endpoints
 import sqlite3
 import logging
 
-from fastapi import FastAPI, status, HTTPException
+from fastapi import FastAPI, status, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -27,7 +27,7 @@ def health():
 
 
 @app.get("/telemetry")
-def get_all_telemetry(satelliteId: str = "", status: str = "", sortBy: str = "id", sortDir: str = "ASC", page: int = 1, pageSize: int = -1):
+def get_all_telemetry(satelliteId: str = "", status: str = "", sortBy: str = "id", sortDir: str = "ASC", page: int = Query(1, ge=1), pageSize: int = Query(-1, ge=-1)):
     telemetry_list, total = ts.get_all_telemetry(satelliteId, status, sortBy, sortDir, page, pageSize)
     return {
         "data": telemetry_list,
@@ -78,4 +78,9 @@ async def integrity_error_handler(request, exc):
     """
     logger.info("DB error")
     return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "Internal server error"})
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request, exc: HTTPException):
+    return JSONResponse(status_code=exc.status_code, content={"error": exc.detail})
 
