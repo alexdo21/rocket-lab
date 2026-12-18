@@ -42,9 +42,15 @@ const fetchTelemetry = async ({
     return { data, total: filtered.length, satelliteIds }
 }
 
+const addTelemetry = async (entry) => {
+    const nextId = mockData.length ? Math.max(...mockData.map(r => r.id)) + 1 : 1
+    mockData = [...mockData, { ...entry, id: nextId }]
+    return { ok: true }
+}
+
 const deleteTelemetry = async (id) => {
     mockData = mockData.filter(entry => entry.id !== id)
     return { ok: true }
 }
 
-export { fetchTelemetry, deleteTelemetry };
+export { fetchTelemetry, addTelemetry, deleteTelemetry };

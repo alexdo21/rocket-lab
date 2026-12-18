@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import TelemetryForm from "../TelemetryForm/TelemetryForm.jsx"
-import { fetchTelemetry, deleteTelemetry } from "../utils.js" 
+import { fetchTelemetry, addTelemetry, deleteTelemetry } from "../utils.js" 
 import "./TelemetryTable.css"
 
 const TelemetryTable = () => {
@@ -9,6 +9,7 @@ const TelemetryTable = () => {
     const [satelliteIds, setSatelliteIds] = useState([])
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState(null)
+    const [refreshKey, setRefreshKey] = useState(0)
 
     const [page, setPage] = useState(1)
     const [pageSize, setPageSize] = useState(5)
@@ -17,6 +18,8 @@ const TelemetryTable = () => {
     const [statusFilter, setStatusFilter] = useState("all")
     const [sortBy, setSortBy] = useState("timestamp")
     const [sortDir, setSortDir] = useState("desc")
+
+    const [showForm, setShowForm] = useState(false)
 
     useEffect(() => {
         setLoading(true)
@@ -38,18 +41,27 @@ const TelemetryTable = () => {
         }).finally(() => {
             setLoading(false)
         })
-    }, [page, pageSize, satelliteFilter, statusFilter, sortBy, sortDir])
+    }, [page, pageSize, satelliteFilter, statusFilter, sortBy, sortDir, refreshKey])
 
     useEffect(() => {
         setPage(1)
     }, [satelliteFilter, statusFilter, pageSize])
     
-    const handleAdd = (entry) => {
-        setTelemetryData(prev => [
-            ...prev,
-            { ...entry, id: prev.length ? Math.max(...prev.map(r => r.id)) + 1 : 1 },  
-        ])
-    };
+    const handleAdd = async (entry) => {
+        try {
+            await addTelemetry(entry)
+            setShowForm(false)
+            setSatelliteFilter("")
+            setStatusFilter("all")
+            setSortBy("timestamp")
+            setSortDir("desc")
+            setPage(1)
+            setPageSize(5)
+            setRefreshKey(k => k + 1)
+        } catch (err) {
+            setError(err.message)
+        }
+    }
 
     const handleDelete = async (id) => {
         try {
@@ -139,8 +151,11 @@ const TelemetryTable = () => {
                     <option value={10}>10 / page</option>
                     <option value={20}>20 / page</option>
                 </select>
-                <button className="telemetry__clear" onClick={reset}>
-                    Reset 
+                <button className="btn btn--ghost" onClick={reset}>
+                    Reset filters
+                </button>
+                <button className="btn btn--primary" onClick={() => setShowForm(true)}>
+                    Add new telemetry entry
                 </button>
             </div>
             <div className="telemetry__table-wrap">
@@ -183,7 +198,7 @@ const TelemetryTable = () => {
                                     </span>
                                 </td>
                                 <td>
-                                    <button className="telemetry__delete" onClick={() => {if (window.confirm("Delete this row?")) handleDelete(t.id)}}>x</button>
+                                    <button className="btn btn--danger" onClick={() => {if (window.confirm("Delete this row?")) handleDelete(t.id)}}>Delete</button>
                                 </td>
                             </tr>
                         )))}
@@ -207,7 +222,19 @@ const TelemetryTable = () => {
                     Next
                 </button>
             </div>
-            <TelemetryForm satelliteIds={satelliteIds} onAdd={handleAdd}/>
+            {showForm && (
+                <div className="telemetry__modal-backdrop" onClick={() => setShowForm(false)}>
+                    <div className="telemetry__modal" onClick={e => e.stopPropagation()}>
+                        <div className="telemetry__modal-header">
+                            <h2>Add new telemetry entry</h2>
+                            <button className="telemetry__modal-close" onClick={() => setShowForm(false)}>
+                                ✕
+                            </button>
+                        </div>
+                        <TelemetryForm satelliteIds={satelliteIds} onAdd={handleAdd} />
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

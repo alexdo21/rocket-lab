@@ -7,7 +7,7 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
         timestamp: "",
         altitude: "",
         velocity: "",
-        status: "healthy",
+        status: "",
     })
     const [customId, setCustomId] = useState(false)
     const [errors, setErrors] = useState({})
@@ -44,7 +44,7 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
             altitude: Number(form.altitude),
             velocity: Number(form.velocity),
         })
-        setForm({ satelliteId: "", timestamp: "", altitude: "", velocity: "", status: "healthy" })
+        setForm({ satelliteId: "", timestamp: "", altitude: "", velocity: "", status: "" })
         setCustomId(false)
         setErrors({})
     }
@@ -55,9 +55,9 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
                 Satellite ID
                 {errors.satelliteId && <span className="telemetry-form__error">{errors.satelliteId}</span>}
                 {customId ? (
-                    <>
+                    <div className="telemetry-form__input-group">
                         <input
-                            className="telemetry-form__input"
+                            className={`telemetry-form__input telemetry-form__input--with-action ${errors.satelliteId ? "telemetry-form__input--error" : ""}`}
                             name="satelliteId"
                             placeholder="New satellite ID"
                             value={form.satelliteId}
@@ -65,12 +65,17 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
                         />
                         <button
                             type="button"
-                            className="telemetry-form__cancel"
-                            onClick={() => { setCustomId(false); setForm(prev => ({ ...prev, satelliteId: "" })) }}
+                            className="telemetry-form__input-action"
+                            onClick={() => {
+                                setCustomId(false)
+                                setForm(prev => ({ ...prev, satelliteId: "" }))
+                            }}
+                            aria-label="Back to satellite list"
+                            title="Back to list"
                         >
-                            Back to list
+                            ✕
                         </button>
-                    </>
+                    </div>
                 ) : (
                     <select
                         className={`telemetry-form__select ${errors.satelliteId ? "telemetry-form__input--error" : ""}`}
@@ -78,13 +83,13 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
                         value={form.satelliteId}
                         onChange={handleChange}
                     >
-                        <option value="">Select satellite…</option>
+                        <option value="">Select satellite</option>
                         {satelliteIds.map(id => (
                             <option key={id} value={id}>{id}</option>
-                        ))}
-                        <option value="__new__">+ New satellite ID…</option>
-                    </select>
-                )}
+                    ))}
+                    <option value="__new__">+ New satellite ID…</option>
+                </select>
+            )}
             </label>
 
             <label className="telemetry-form__label">
@@ -136,12 +141,13 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
                     value={form.status}
                     onChange={handleChange}
                 >
-                    <option value="healthy">healthy</option>
-                    <option value="critical">critical</option>
+                    <option value="">Select status</option>
+                    <option value="healthy">Healthy</option>
+                    <option value="critical">Critical</option>
                 </select>
             </label>
 
-            <button className="telemetry-form__submit" type="submit">Add entry</button>
+            <button className="btn btn--primary telemetry-form__submit" type="submit">Add entry</button>
         </form>
     );
 };
