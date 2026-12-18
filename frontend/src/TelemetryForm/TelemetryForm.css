@@ -1,0 +1,41 @@
+.telemetry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 320px;
+    margin-top: 1.5rem;
+}
+
+.telemetry-form__label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.telemetry-form__input,
+.telemetry-form__select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+}
+
+.telemetry-form__submit {
+    align-self: flex-start;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.telemetry-form__error {
+    color: #c0392b;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.telemetry-form__input--error {
+    border-color: #c0392b;
+    outline-color: #c0392b;
+}
