@@ -48,11 +48,9 @@ def create_telemetry(create_telemetry_request: CreateTelemetryRequest) -> Teleme
     """
     return newly created Telemetry on success
     """
-    print(create_telemetry_request.model_dump())
     with telemetry_db:
         cursor = telemetry_db.execute("INSERT INTO telemetry (satellite_id, timestamp, altitude, velocity, status) VALUES (:satellite_id, :timestamp, :altitude, :velocity, :status) RETURNING *", create_telemetry_request.model_dump())
         row = cursor.fetchone()
-    print(dict(row))
     return Telemetry(**dict(row)) if row is not None else None
 
 

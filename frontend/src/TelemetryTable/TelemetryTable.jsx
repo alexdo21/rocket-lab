@@ -67,7 +67,7 @@ const TelemetryTable = () => {
         try {
             await deleteTelemetry(id)
             // Refetch the current page. If this was the last row on the last page,
-            // the backend returns fewer rows and we may need to step back a page.
+            // the backend returns fewer rows and it may need to step back a page.
             const res = await fetchTelemetry({
                 page,
                 pageSize,
