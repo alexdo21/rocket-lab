@@ -31,8 +31,9 @@
     outline: none;
     transition: border-color 0.15s;
 
+    /* for Chrome datepicker */
     color-scheme: dark;
-    /* for safari */
+    /* for Safari */
     height: 2.4rem;
     line-height: 1.2;
 }

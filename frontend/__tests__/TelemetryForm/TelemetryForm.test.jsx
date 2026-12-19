@@ -57,7 +57,7 @@ describe("TelemetryForm", () => {
         expect(onAdd).toHaveBeenCalledTimes(1)
         expect(onAdd).toHaveBeenCalledWith({
             satelliteId: "SAT-001",
-            timestamp: "2026-12-17T10:00",
+            timestamp: "2026-12-17T10:00:00Z",
             altitude: 550,
             velocity: 7.59,
             status: "healthy",

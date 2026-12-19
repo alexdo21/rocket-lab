@@ -25,7 +25,7 @@
     outline: none;
     min-width: 0;
     transition: border-color 0.15s;
-    /* for safari */
+    /* for Safari */
     height: 2.4rem;
     line-height: 1.2;
 }
@@ -39,7 +39,7 @@
     color: var(--text);
 }
 
-/* On mobile: filters stretch full row, CTA sits below */
+/* On mobile, filters stretch full row */
 .telemetry__toolbar > .telemetry__filter,
 .telemetry__toolbar > .btn--ghost {
     flex: 1 1 auto;
@@ -106,7 +106,7 @@
     border-bottom: 1px solid var(--border);
 }
 
-/* Zebra striping — complementary grey on every other row */
+/* Zebra striping table complementary grey on every other row */
 .telemetry__table tbody tr:nth-child(odd) {
     background: var(--bg);
 }

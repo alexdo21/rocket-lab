@@ -1,5 +1,5 @@
 """
-Launchpoint for uvicorn main:app
+Launchpoint for uvicorn app.main:app
 
 Module for all controllers/endpoints
 """

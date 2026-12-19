@@ -21,6 +21,7 @@ const TelemetryTable = () => {
 
     const [showForm, setShowForm] = useState(false)
 
+    // use the filter, sort, page state to inform refetching
     useEffect(() => {
         setLoading(true)
         setError(null)
@@ -37,7 +38,7 @@ const TelemetryTable = () => {
             setTotal(res.total)
             setSatelliteIds(res.satelliteIds)
         }).catch(err => {
-            setError(err.message)
+            setError("load")
         }).finally(() => {
             setLoading(false)
         })
@@ -59,7 +60,8 @@ const TelemetryTable = () => {
             setPageSize(5)
             setRefreshKey(k => k + 1)
         } catch (err) {
-            setError(err.message)
+            setError("add")
+            setShowForm(false)
         }
     }
 
@@ -83,7 +85,7 @@ const TelemetryTable = () => {
                 setTotal(res.total)
             }
         } catch (err) {
-            setError(err.message)
+            setError("delete")
         }
     };
 
@@ -114,6 +116,7 @@ const TelemetryTable = () => {
           day: "numeric",
           hour: "2-digit",
           minute: "2-digit",
+          timeZone: "UTC",
         })
     };
 
@@ -163,7 +166,7 @@ const TelemetryTable = () => {
                     </div>
                 ) : error ? (
                     <div className="telemetry__state telemetry__state--error">
-                        <span>Failed to load telemetry. Try again.</span>
+                        <span>Failed to {error} telemetry. Try again.</span>
                         <button className="btn btn--ghost" onClick={() => setRefreshKey(k => k + 1)}>
                             Retry
                         </button>
@@ -176,7 +179,7 @@ const TelemetryTable = () => {
                                     Satellite ID
                                 </th>
                                 <th onClick={() => toggleSort("timestamp")} className="telemetry__th--sortable">
-                                    Timestamp{sortIndicator("timestamp")}
+                                    Timestamp (UTC){sortIndicator("timestamp")}
                                 </th>
                                 <th onClick={() => toggleSort("altitude")} className="telemetry__th--sortable">
                                     Altitude (km){sortIndicator("altitude")}

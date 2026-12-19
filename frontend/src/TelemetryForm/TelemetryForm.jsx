@@ -41,6 +41,7 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
         if (Object.keys(validationErrors).length > 0) return
         await onAdd({
             ...form,
+            timestamp: form.timestamp + ":00Z",
             altitude: Number(form.altitude),
             velocity: Number(form.velocity),
         })
@@ -93,7 +94,7 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
             </label>
 
             <label className="telemetry-form__label">
-                Timestamp
+                Timestamp (UTC)
                 {errors.timestamp && <span className="telemetry-form__error">{errors.timestamp}</span>}
                 <input
                     className={`telemetry-form__input ${errors.timestamp ? "telemetry-form__input--error" : ""}`}

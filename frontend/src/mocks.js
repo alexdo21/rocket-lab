@@ -46,12 +46,14 @@ const fetchTelemetry = async ({
 }
 
 const addTelemetry = async (entry) => {
+    // throw new Error("Simulated error")
     const nextId = mockData.length ? Math.max(...mockData.map(r => r.id)) + 1 : 1
     mockData = [...mockData, { ...entry, id: nextId }]
     return { ok: true }
 }
 
 const deleteTelemetry = async (id) => {
+    // throw new Error("Simulated error")
     mockData = mockData.filter(entry => entry.id !== id)
     return { ok: true }
 }

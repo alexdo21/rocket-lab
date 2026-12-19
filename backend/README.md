@@ -2,11 +2,11 @@
 This API can be accessed at https://satellite-mission-control-api.alexdo.io
 
 Endpoints:
-GET /health
-GET /api/telemetry
-POST /api/telemetry
-GET /api/telemetry/{id}
-DELETE /api/telemetry/{id}
+- GET /health
+- GET /api/telemetry
+- POST /api/telemetry
+- GET /api/telemetry/{id}
+- DELETE /api/telemetry/{id}
 
 ## How to run locally
 
