@@ -9,6 +9,7 @@ import logging
 from fastapi import FastAPI, status, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 import app.telemetry_service as ts
 from app.models import CreateTelemetryRequest
@@ -20,6 +21,18 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
+origins = [
+    "http://localhost:5173", # vite frontend
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 @app.get("/health")
 def health():
@@ -28,7 +41,7 @@ def health():
 
 @app.get("/telemetry")
 def get_all_telemetry(satelliteId: str = "", status: str = "", sortBy: str = "id", sortDir: str = "ASC", page: int = Query(1, ge=1), pageSize: int = Query(-1, ge=-1)):
-    telemetry_list, total = ts.get_all_telemetry(satelliteId, status, sortBy, sortDir, page, pageSize)
+    telemetry_list, total, satellite_ids = ts.get_all_telemetry(satelliteId, status, sortBy, sortDir, page, pageSize)
     return {
         "data": telemetry_list,
         "sortBy": sortBy,
@@ -36,6 +49,7 @@ def get_all_telemetry(satelliteId: str = "", status: str = "", sortBy: str = "id
         "page": page,
         "pageSize": pageSize,
         "total": total, 
+        "satelliteIds": satellite_ids,
     }
 
 

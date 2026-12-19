@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import TelemetryForm from "../TelemetryForm/TelemetryForm.jsx"
-import { fetchTelemetry, addTelemetry, deleteTelemetry } from "../utils.js" 
+import { fetchTelemetry, addTelemetry, deleteTelemetry } from "../services.js" 
 import "./TelemetryTable.css"
 
 const TelemetryTable = () => {
@@ -117,9 +117,6 @@ const TelemetryTable = () => {
         })
     };
 
-    if (loading) return <p>Loading...</p>
-    if (error) return <p>Error: {error}</p>
-
     return (
         <div className="telemetry">
             <div className="telemetry__toolbar">
@@ -139,8 +136,8 @@ const TelemetryTable = () => {
                     onChange={e => setStatusFilter(e.target.value)}
                 >
                     <option value="all">All statuses</option>
-                    <option value="active">healthy</option>
-                    <option value="critical">critical</option>
+                    <option value="active">Healthy</option>
+                    <option value="critical">Critical</option>
                 </select>
                 <select
                     className="telemetry__filter"
@@ -159,51 +156,65 @@ const TelemetryTable = () => {
                 </button>
             </div>
             <div className="telemetry__table-wrap">
-                <table className="telemetry__table">
-                    <thead>
-                        <tr>
-                            <th>
-                                Satellite ID
-                            </th>
-                            <th onClick={() => toggleSort("timestamp")} className="telemetry__th--sortable">
-                                Timestamp{sortIndicator("timestamp")}
-                            </th>
-                            <th onClick={() => toggleSort("altitude")} className="telemetry__th--sortable">
-                                Altitude (km){sortIndicator("altitude")}
-                            </th>
-                            <th onClick={() => toggleSort("velocity")} className="telemetry__th--sortable">
-                                Velocity (km/s){sortIndicator("velocity")}
-                            </th>
-                            <th>
-                                Health Status
-                            </th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {telemetryData.length === 0 ? (
+                {loading ? (
+                    <div className="telemetry__state">
+                        <span className="telemetry__spinner" />
+                        <span>Loading</span>
+                    </div>
+                ) : error ? (
+                    <div className="telemetry__state telemetry__state--error">
+                        <span>Failed to load telemetry. Try again.</span>
+                        <button className="btn btn--ghost" onClick={() => setRefreshKey(k => k + 1)}>
+                            Retry
+                        </button>
+                    </div>
+                ) : (
+                    <table className="telemetry__table">
+                        <thead>
                             <tr>
-                                <td colSpan={6} className="telemetry__empty">No matching rows</td>
+                                <th>
+                                    Satellite ID
+                                </th>
+                                <th onClick={() => toggleSort("timestamp")} className="telemetry__th--sortable">
+                                    Timestamp{sortIndicator("timestamp")}
+                                </th>
+                                <th onClick={() => toggleSort("altitude")} className="telemetry__th--sortable">
+                                    Altitude (km){sortIndicator("altitude")}
+                                </th>
+                                <th onClick={() => toggleSort("velocity")} className="telemetry__th--sortable">
+                                    Velocity (km/s){sortIndicator("velocity")}
+                                </th>
+                                <th>
+                                    Health Status
+                                </th>
+                                <th>Actions</th>
                             </tr>
-                        ) :
-                        (telemetryData.map(t => (
-                            <tr key={t.id}>
-                                <td>{t.satelliteId}</td>
-                                <td>{formatTimestamp(t.timestamp)}</td>
-                                <td>{t.altitude}</td>
-                                <td>{t.velocity}</td>
-                                <td>
-                                    <span className={`telemetry__badge telemetry__badge--${t.status}`}>
-                                        {t.status}
-                                    </span>
-                                </td>
-                                <td>
-                                    <button className="btn btn--danger" onClick={() => {if (window.confirm("Delete this row?")) handleDelete(t.id)}}>Delete</button>
-                                </td>
-                            </tr>
-                        )))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {telemetryData.length === 0 ? (
+                                <tr>
+                                    <td colSpan={6} className="telemetry__empty">No matching rows</td>
+                                </tr>
+                            ) :
+                            (telemetryData.map(t => (
+                                <tr key={t.id}>
+                                    <td>{t.satelliteId}</td>
+                                    <td>{formatTimestamp(t.timestamp)}</td>
+                                    <td>{t.altitude}</td>
+                                    <td>{t.velocity}</td>
+                                    <td>
+                                        <span className={`telemetry__badge telemetry__badge--${t.status}`}>
+                                            {t.status}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button className="btn btn--danger" onClick={() => {if (window.confirm("Delete this row?")) handleDelete(t.id)}}>Delete</button>
+                                    </td>
+                                </tr>
+                            )))}
+                        </tbody>
+                    </table>
+                )}
             </div>
             <div className="telemetry__pagination">
                 <button className="telemetry__page-btn" disabled={page === 1} onClick={() => setPage(page - 1)}>

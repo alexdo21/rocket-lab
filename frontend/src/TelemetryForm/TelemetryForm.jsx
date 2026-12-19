@@ -34,12 +34,12 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
         setErrors(prev => ({ ...prev, [name]: undefined }))
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
         const validationErrors = validate()
         setErrors(validationErrors)
         if (Object.keys(validationErrors).length > 0) return
-        onAdd({
+        await onAdd({
             ...form,
             altitude: Number(form.altitude),
             velocity: Number(form.velocity),
@@ -87,7 +87,7 @@ const TelemetryForm = ({ satelliteIds, onAdd }) => {
                         {satelliteIds.map(id => (
                             <option key={id} value={id}>{id}</option>
                     ))}
-                    <option value="__new__">+ New satellite ID…</option>
+                    <option value="__new__">Add new satellite ID</option>
                 </select>
             )}
             </label>

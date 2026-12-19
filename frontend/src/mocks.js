@@ -13,13 +13,16 @@ const createMockData = (count = 2) => {
 let mockData = createMockData(23)
 
 const fetchTelemetry = async ({
-    page = 1,
-    pageSize = 5,
-    satelliteId = "",
-    status = "all",
-    sortBy = "timestamp",
-    sortDir = "desc",
+    page=1,
+    pageSize=5,
+    satelliteId="",
+    status="all",
+    sortBy="timestamp",
+    sortDir="desc",
 } = {}) => {
+    // to simulate loading and error
+    // await new Promise(resolve => setTimeout(resolve, 2000))
+    // throw new Error("Simulated error")
     const satelliteIds = [...new Set(mockData.map(entry => entry.satelliteId))].sort()
 
     const filtered = mockData.filter(entry => {

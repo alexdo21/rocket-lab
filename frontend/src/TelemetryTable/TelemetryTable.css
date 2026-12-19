@@ -260,3 +260,35 @@
     color: var(--accent-hover);
     border-color: var(--border);
 }
+
+/* Loading and error */
+.telemetry__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 200px;
+    padding: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.telemetry__state--error {
+    color: var(--error);
+}
+
+.telemetry__spinner {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: telemetry-spin 0.7s linear infinite;
+}
+
+@keyframes telemetry-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
