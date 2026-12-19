@@ -1,5 +1,3 @@
-import { API_BASE } from "./config.js"
-
 const fetchTelemetry = async ({
     page=1,
     pageSize=5,
@@ -12,7 +10,7 @@ const fetchTelemetry = async ({
     if (satelliteId) params.set("satelliteId", satelliteId)
     if (status !== "all") params.set("status", status)
 
-    const res = await fetch(`${API_BASE}/telemetry?${params}`)
+    const res = await fetch(`/api/telemetry?${params}`)
     if (!res.ok) throw new Error("fetch failed")
 
     const { data, total, satelliteIds } = await res.json()
@@ -20,7 +18,7 @@ const fetchTelemetry = async ({
 };
 
 const addTelemetry = async (entry) => {
-    const res = await fetch(`${API_BASE}/telemetry`, {
+    const res = await fetch("/api/telemetry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(entry),
@@ -36,7 +34,7 @@ const addTelemetry = async (entry) => {
 };
 
 const deleteTelemetry = async (id) => {
-    const res = await fetch(`${API_BASE}/telemetry/${id}`, {
+    const res = await fetch(`/api/telemetry/${id}`, {
         method: "DELETE",
     })
 

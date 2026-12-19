@@ -136,7 +136,7 @@ const TelemetryTable = () => {
                     onChange={e => setStatusFilter(e.target.value)}
                 >
                     <option value="all">All statuses</option>
-                    <option value="active">Healthy</option>
+                    <option value="healthy">Healthy</option>
                     <option value="critical">Critical</option>
                 </select>
                 <select

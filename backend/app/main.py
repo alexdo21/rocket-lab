@@ -39,7 +39,7 @@ def health():
     return "Healthy"
 
 
-@app.get("/telemetry")
+@app.get("/api/telemetry")
 def get_all_telemetry(satelliteId: str = "", status: str = "", sortBy: str = "id", sortDir: str = "ASC", page: int = Query(1, ge=1), pageSize: int = Query(-1, ge=-1)):
     telemetry_list, total, satellite_ids = ts.get_all_telemetry(satelliteId, status, sortBy, sortDir, page, pageSize)
     return {
@@ -53,14 +53,14 @@ def get_all_telemetry(satelliteId: str = "", status: str = "", sortBy: str = "id
     }
 
 
-@app.post("/telemetry", status_code=status.HTTP_201_CREATED)
+@app.post("/api/telemetry", status_code=status.HTTP_201_CREATED)
 def post_telemetry(create_telemetry_request: CreateTelemetryRequest):
     # at this point, timestamp validation is already done
     new_telemetry = ts.create_telemetry(create_telemetry_request)
     return {"data": new_telemetry}
 
 
-@app.get("/telemetry/{id}")
+@app.get("/api/telemetry/{id}")
 def get_telemetry(id: int):
     telemetry = ts.get_telemetry_by_id(id)
     if telemetry is None:
@@ -68,7 +68,7 @@ def get_telemetry(id: int):
     return telemetry
 
 
-@app.delete("/telemetry/{id}")
+@app.delete("/api/telemetry/{id}")
 def delete_telemetry(id: int):
     is_delete_successful = ts.delete_telemetry_by_id(id)
     if not is_delete_successful:

@@ -1,0 +1,12 @@
+services:
+  satellite-mission-control-api:
+    build: ./backend
+    container_name: satellite-mission-control-api
+    ports:
+      - "8000:8000"
+
+  satellite-mission-control-ui:
+    build: ./frontend
+    container_name: satellite-mission-control-ui
+    ports:
+      - "3000:80"
